@@ -48,9 +48,9 @@ Modbus TCP is still the most widely deployed protocol in industrial control syst
 
 ## Live demo — normal operation
 
-| SCADA dashboard | Operator HMI |
+| Operator HMI | SCADA dashboard |
 |---|---|
-| ![Dashboard normal](docs/images/dashboard_normal_canvas.png) | ![HMI normal](docs/images/hmi_normal.png) |
+| ![HMI normal](docs/images/hmi_normal.png) | ![Dashboard normal](docs/images/dashboard_normal_canvas.png) |
 
 Pump and valve both running, pressure and tank level steady, alarm clear.
 
@@ -69,9 +69,9 @@ Forcing Pump=ON and Valve=CLOSED every second for 45s, overriding the operator's
 [attacker] [forcing pump ON, valve CLOSED] pressure=252 PSI  flow=0 bbl/min  alarm=True
 ```
 
-| Attack running (code + live terminal + HMI) | Dashboard during the attack | HMI during the attack |
+| HMI during the attack | Dashboard during the attack | Attack running (code + live terminal + HMI) |
 |---|---|---|
-| ![Attack running](docs/images/attack_running.png) | ![Dashboard alarm](docs/images/dashboard_alarm_canvas.png) | ![HMI alarm](docs/images/hmi_alarm.png) |
+| ![HMI alarm](docs/images/hmi_alarm.png) | ![Dashboard alarm](docs/images/dashboard_alarm_canvas.png) | ![Attack running](docs/images/attack_running.png) |
 
 ### Scenario B — Rapid write flood
 Sends 100 pump coil writes back to back with no delay, reaching 900–1200 writes/second. The PLC accepts every single one — there is no rate limiting on the control surface at all. In a real plant, this class of attack risks physically damaging equipment through rapid relay/motor cycling, independent of any single command's effect.
