@@ -69,7 +69,7 @@ def read_state(client, label=""):
 # legitimate operator is doing on hmi_gui.py, driving pressure toward
 # (and past) the high-pressure alarm threshold.
 # ---------------------------------------------------------------------
-def scenario_sabotage(client, duration=20, interval=1.0):
+def scenario_sabotage(client, duration=45, interval=1.0):
     print("=" * 70)
     print("SCENARIO A: Unauthorized Process Sabotage")
     print("Forcing Pump=ON and Valve=CLOSED every second for "
