@@ -116,7 +116,7 @@ def scenario_flood(client, total_writes=100):
 # Tries to directly write the high-pressure alarm Discrete Input to
 # False, to hide a real alarm from the operator. This is expected to
 # fail/be rejected, because Modbus TCP has no standard write function
-# for Discrete Inputs (function codes 1/5/15 target Coils only). That
+# for Discrete Inputs (function codes 5/15 write Coils only). That
 # restriction is itself a finding worth reporting: not every point in
 # a SCADA system is writable by an external client, but the ones that
 # ARE writable (coils, holding registers) have no protection at all.

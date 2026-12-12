@@ -2,7 +2,7 @@
 
 A hands-on OT/ICS security lab that simulates a real industrial control system — a PLC-controlled oil pumping station — and demonstrates, end to end, how an unauthenticated Modbus TCP network can be exploited to physically sabotage a process, flood its control surface, and probe the limits of what a protocol-level attacker can and cannot falsify.
 
-Everything in this repo is real, working code: a virtual PLC with live process physics, a live SCADA/HMI dashboard, and a standalone attacker script that exploits the exact same network path the operator uses — no simulation of an attack, an actual one, against a real (if small) industrial control stack.
+Everything in this repo is working code: a virtual PLC with live process physics, a live SCADA/HMI dashboard, and a standalone attacker script that exploits the exact same network path the operator uses. The PLC and the process are simulated, but the attack traffic is real Modbus TCP, sent over a real TCP connection and captured in Wireshark.
 
 ## Why this exists
 
@@ -100,6 +100,13 @@ Both the legitimate HMI and the attacker are plain TCP clients on the same port,
 - **Python** — `pymodbus` for the Modbus TCP server and clients, `tkinter` for the operator HMI
 - **Wireshark** — live packet capture and protocol analysis
 - A separate SCADA dashboard was also built in **Ignition Perspective** (tag-driven animation, Gateway-level scripting, alarm-triggered audio) — see the screenshots above
+
+## Scope and limitations
+
+- The PLC is a Python process (`pymodbus`), not real PLC hardware, and the process physics are deliberately simplified.
+- Everything runs on one machine over loopback, on port 5020 (standard Modbus is 502, which usually needs elevated privileges). The write rates in Scenario B were measured on loopback and would be lower over a real network.
+- Only the Modbus TCP path is attacked. The lab does not model a firewall, DMZ or IDS; these appear only as recommendations above.
+- The Ignition Perspective dashboard is shown in screenshots only; its project export is not included in this repo.
 
 ## Running it locally
 
